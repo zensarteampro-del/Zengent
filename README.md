@@ -1,9 +1,9 @@
 # CODE LENS v2 - Enterprise Application Intelligence Platform
 
-**Platform Tagline**: Code Analytics Agent
 
+![Dashboard Screenshot](1.png)
 ---
-
+**Platform Tagline**: Code Analytics Agent
 ## Installation & Setup
 
 ### Prerequisites
