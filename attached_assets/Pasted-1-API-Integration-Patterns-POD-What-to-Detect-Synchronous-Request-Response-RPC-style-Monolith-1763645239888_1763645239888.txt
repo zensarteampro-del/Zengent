@@ -1,0 +1,129 @@
+1. API Integration Patterns
+POD – What to Detect
+
+Synchronous Request–Response (RPC style)
+
+Monolithic REST/SOAP Endpoints (fat controllers calling everything)
+
+Point-to-Point HTTP Calls between services (tight coupling)
+
+Shared API Layer with No Gateway (UI directly calling many backends)
+
+In-page / UI-Orchestrated Integrations (frontend calling many services and stitching)
+
+POA – What to Target
+
+API Gateway Pattern (single entry, routing, throttling, auth)
+
+Backend-for-Frontend (BFF) for web, mobile, partner channels
+
+Facade / Anti-Corruption Layer (ACL) around legacy POD systems
+
+Aggregator / Composite API (one API aggregating multiple services)
+
+Strangler Fig Pattern (routing gradually from POD to POA)
+
+Versioned APIs (v1, v2) for controlled evolution
+
+2. Database & Data Integration Patterns
+POD – What to Detect
+
+Shared Database Pattern (many apps sharing same schema/tables)
+
+Integration via DB Tables (systems “integrate” by writing/reading same tables)
+
+Stored Procedure Integration (business logic + integration in procs)
+
+Tight Coupling to DB Vendor (Oracle/DB2 specific features everywhere)
+
+Direct SQL from UI or Controllers (no proper data layer)
+
+POA – What to Target
+
+Database per Service (each microservice owns its schema)
+
+CQRS (Command–Query Responsibility Segregation)
+
+Read Replicas / Reporting DB / Data Marts
+
+Event-Driven Data Sync (CDC / Outbox Pattern) instead of shared tables
+
+API-based Data Access (other teams/systems don’t hit your DB directly)
+
+3. Messaging & Event-Driven Patterns
+POD – What to Detect
+
+Legacy Message Queue Integrations (MQ, JMS, MSMQ, etc.)
+
+Point-to-Point Queue Pattern (one producer ↔ one consumer)
+
+Fire-and-Forget Messages (no tracking, no retries)
+
+Ad-hoc Retry Logic / Manual DLQ Scripts
+
+Synchronous “Fake Async” (code pretending to be async but waiting synchronously)
+
+POA – What to Target
+
+Publish–Subscribe Pattern (Kafka, SNS, Event Hub topics)
+
+Event-Driven Architecture (EDA) with business events (OrderCreated, etc.)
+
+Saga Pattern – Orchestrated or Choreographed distributed transactions
+
+Reliable Messaging with DLQ & Retry Policies
+
+Outbox Pattern (write event + data in same transaction → publish reliably)
+
+4. File, Batch & Bulk Integration Patterns
+POD – What to Detect
+
+File-Based Integration (SFTP/FTP, network share)
+
+Nightly Batch Jobs / JCL moving data between systems
+
+Excel/CSV Drop & Pickup as integration mechanism
+
+Report-Driven Integration (another system importing generated reports)
+
+POA – What to Target
+
+Scheduled ETL / ELT Pipelines (Spark, Data Factory, Glue, etc.)
+
+Incremental/CDC-Based Data Flows instead of full dumps
+
+API + Event Hybrid (file upload → service → events)
+
+Self-Service Data Products (data lake + curated datasets instead of hidden batches)
+
+5. Cross-Cutting Integration Patterns (Both POD & POA)
+
+These you should detect in POD and enforce/propose in POA:
+
+Adapter / Wrapper Pattern (for legacy systems)
+
+Gateway Routing / Reverse Proxy
+
+Circuit Breaker / Retry / Timeout Patterns (resilience)
+
+Bulkhead / Isolation between critical integrations
+
+Request Collapsing / Caching for noisy downstreams
+
+Security Integration Patterns
+
+API key, OAuth2, JWT, MTLS
+
+Field-level encryption / tokenization for PII/PCI
+
+How you can use this in your tool
+
+For POD analysis, your scanner should tag edges as things like:
+
+API_SYNC, API_GATEWAY, BFF, SHARED_DB, STORED_PROC_INTEGRATION,
+
+MQ_P2P, PUB_SUB, FILE_BATCH, SFTP_INTEGRATION, JCL_BATCH, etc.
+
+For POA suggestions, your migration module can map them to:
+
+STRANGLER_FIG, ACL_FACADE, DB_PER_SERVICE, EVENT_DRIVEN, SAGA, CQRS, API_GATEWAY, etc.

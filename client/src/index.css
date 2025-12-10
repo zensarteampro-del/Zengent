@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Coolors Palette Theme - Light Mode */
+  --background: hsl(0, 0%, 100%); /* Pure white background */
+  --foreground: hsl(184, 91%, 9%); /* Dark Jungle Green #071E22 */
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(184, 91%, 9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(184, 91%, 9%);
+  --primary: hsl(164, 73%, 32%); /* Myrtle Green #1D7874 */
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(163, 28%, 49%); /* Wintergreen Dream #679289 */
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 96%);
+  --muted-foreground: hsl(184, 20%, 40%);
+  --accent: hsl(164, 73%, 32%); /* Myrtle Green accent */
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(357, 79%, 55%); /* Red Pigment #EE2E31 */
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --warning: hsl(35, 88%, 76%); /* Peach Crayola #F4C095 */
+  --warning-foreground: hsl(184, 91%, 9%);
+  --border: hsl(0, 0%, 90%);
+  --input: hsl(0, 0%, 96%);
+  --ring: hsl(164, 73%, 32%);
+  --chart-1: hsl(164, 73%, 32%); /* Myrtle Green */
+  --chart-2: hsl(357, 79%, 55%); /* Red Pigment */
+  --chart-3: hsl(35, 88%, 76%); /* Peach Crayola */
+  --chart-4: hsl(163, 28%, 49%); /* Wintergreen Dream */
+  --chart-5: hsl(184, 91%, 9%); /* Dark Jungle Green */
+  --sidebar: hsl(0, 0%, 100%);
+  --sidebar-foreground: hsl(184, 91%, 9%);
+  --sidebar-primary: hsl(164, 73%, 32%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(0, 0%, 96%);
+  --sidebar-accent-foreground: hsl(184, 91%, 9%);
+  --sidebar-border: hsl(0, 0%, 90%);
+  --sidebar-ring: hsl(164, 73%, 32%);
+  --font-sans: 'Roboto', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Coolors Palette Theme - Dark Mode */
+  --background: hsl(184, 91%, 9%); /* Dark Jungle Green background */
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(184, 40%, 12%); /* Slightly lighter dark green */
+  --card-foreground: hsl(0, 0%, 98%);
+  --popover: hsl(184, 50%, 10%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(164, 73%, 32%); /* Myrtle Green */
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(163, 28%, 49%); /* Wintergreen Dream */
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(184, 30%, 15%);
+  --muted-foreground: hsl(163, 20%, 65%);
+  --accent: hsl(164, 73%, 32%); /* Myrtle Green accent */
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(357, 79%, 55%); /* Red Pigment */
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --warning: hsl(35, 88%, 76%); /* Peach Crayola */
+  --warning-foreground: hsl(184, 91%, 9%);
+  --border: hsl(184, 30%, 20%);
+  --input: hsl(184, 30%, 15%);
+  --ring: hsl(164, 73%, 32%);
+  --chart-1: hsl(164, 73%, 32%); /* Myrtle Green */
+  --chart-2: hsl(357, 79%, 55%); /* Red Pigment */
+  --chart-3: hsl(35, 88%, 76%); /* Peach Crayola */
+  --chart-4: hsl(163, 28%, 49%); /* Wintergreen Dream */
+  --chart-5: hsl(0, 0%, 98%); /* White accent */
+  --sidebar: hsl(184, 60%, 6%); /* Very dark jungle green */
+  --sidebar-foreground: hsl(0, 0%, 92%);
+  --sidebar-primary: hsl(164, 73%, 32%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(184, 40%, 14%);
+  --sidebar-accent-foreground: hsl(164, 73%, 40%);
+  --sidebar-border: hsl(184, 30%, 18%);
+  --sidebar-ring: hsl(164, 73%, 32%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  /* Dark mode specific React Flow styles */
+  .dark .react-flow__node {
+    color: var(--foreground);
+  }
+  
+  .dark .react-flow__edge-path {
+    stroke: var(--muted-foreground);
+  }
+  
+  .dark .react-flow__minimap {
+    background-color: var(--muted);
+  }
+  
+  .dark .react-flow__controls {
+    background-color: var(--card);
+    border-color: var(--border);
+  }
+  
+  .dark .react-flow__controls button {
+    background-color: var(--background);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+  
+  .dark .react-flow__controls button:hover {
+    background-color: var(--muted);
+  }
+}
